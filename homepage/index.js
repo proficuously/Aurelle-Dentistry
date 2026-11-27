@@ -1,6 +1,7 @@
-const textElements = document.querySelectorAll(".reveal-text");
+const revealTextElements = document.querySelectorAll(".reveal-text");
+const imageRevealElements = document.querySelectorAll(".image-reveal");
 
-textElements.forEach((element) => {
+function splitTextIntoLetters(element) {
   const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
   const textNodes = [];
 
@@ -18,63 +19,64 @@ textElements.forEach((element) => {
         return;
       }
 
-      const span = document.createElement("span");
-      span.className = "letter";
-      span.textContent = character;
-      span.style.transitionDelay = `${index * 0.025}s`;
-      fragment.appendChild(span);
+      const letter = document.createElement("span");
+      letter.className = "letter";
+      letter.textContent = character;
+      letter.style.transitionDelay = (index * 0.018) + "s";
+      fragment.appendChild(letter);
     });
 
     node.parentNode.replaceChild(fragment, node);
   });
-});
+}
 
-const observer = new IntersectionObserver(
+revealTextElements.forEach(splitTextIntoLetters);
+
+const revealObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
 
       entry.target.classList.add("is-visible");
-      observer.unobserve(entry.target);
+      revealObserver.unobserve(entry.target);
     });
   },
   {
-    threshold: 0.15,
-    rootMargin: "0px 0px -8% 0px"
+    threshold: 0.14,
+    rootMargin: "0px 0px -10% 0px"
   }
 );
 
-document.querySelectorAll(".reveal-text, .image-reveal").forEach((element) => {
-  observer.observe(element);
+[...revealTextElements, ...imageRevealElements].forEach((element) => {
+  revealObserver.observe(element);
 });
 
-const specialties = document.querySelector(".specialties");
-const images = document.querySelectorAll(".specialty-image");
+const parallaxImages = document.querySelectorAll(".specialty-image img");
+let ticking = false;
 
-function moveImages() {
-  if (!specialties) return;
+function updateParallax() {
+  const viewportCenter = window.innerHeight * 0.52;
 
-  const rect = specialties.getBoundingClientRect();
-  const viewportHeight = window.innerHeight;
+  parallaxImages.forEach((image) => {
+    const frame = image.closest(".specialty-image");
+    if (!frame) return;
 
-  const sectionProgress = Math.max(
-    0,
-    Math.min(
-      1,
-      (viewportHeight - rect.top) / (viewportHeight + rect.height)
-    )
-  );
+    const rect = frame.getBoundingClientRect();
+    const distance = rect.top + rect.height * 0.5 - viewportCenter;
+    const offset = Math.max(-24, Math.min(24, -distance * 0.055));
 
-  images.forEach((image, index) => {
-    const movement = sectionProgress * -120;
-    const individualOffset = index * -18;
-
-    image.style.transform =
-      `translate3d(0, ${movement + individualOffset}px, 0)`;
+    image.style.setProperty("--parallax-y", offset + "px");
   });
+
+  ticking = false;
 }
 
-window.addEventListener("scroll", moveImages, { passive: true });
-window.addEventListener("resize", moveImages);
+function requestParallaxUpdate() {
+  if (ticking) return;
+  ticking = true;
+  window.requestAnimationFrame(updateParallax);
+}
 
-moveImages();
+window.addEventListener("scroll", requestParallaxUpdate, { passive: true });
+window.addEventListener("resize", requestParallaxUpdate);
+requestParallaxUpdate();
