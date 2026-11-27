@@ -7,98 +7,137 @@
   <link rel="stylesheet" href="index.css">
 </head>
 <body>
-  <main class="page">
-    <section class="hero">
-      <div class="hero-image"></div>
+  <main class="site">
+    <section class="hero" aria-label="Aurelle Dentistry hero">
+      <!-- HERO IMAGE: replace the src with your own file, for example ../assets/hero.webp -->
+      <img
+        class="hero-image"
+        src="https://framerusercontent.com/images/Rc6GU2jeoHwRKiix2qkn2H2kA.webp"
+        alt=""
+      >
 
-      <header class="nav">
-        <div class="logo hero-fade">Aurelle</div>
+      <div class="hero-overlay">
+        <header class="nav">
+          <a class="logo" href="#" aria-label="Aurelle home">Aurelle</a>
 
-        <nav class="nav-links hero-fade">
-          <a href="#">Implants</a>
-          <span>•</span>
-          <a href="#">Preventive care</a>
-          <span>•</span>
-          <a href="#">Offers &amp; Pricing</a>
-        </nav>
+          <nav class="hero-nav" aria-label="Primary navigation">
+            <span class="nav-item nav-item-1"><span class="nav-bullet">•</span><a href="#implants">Implants</a></span>
+            <span class="nav-item nav-item-2"><span class="nav-bullet">•</span><a href="#preventive-care">Preventive care</a></span>
+            <span class="nav-item nav-item-3"><span class="nav-bullet">•</span><a href="#offers">Offers &amp; Pricing</a></span>
+          </nav>
 
-        <a href="#" class="contact hero-fade">Contact us</a>
-      </header>
+          <a class="contact" href="#contact">Contact us</a>
+        </header>
 
-      <div class="hero-title">
-        <span class="hero-line line-one hero-title-animate">Total Oral</span>
-        <span class="hero-line line-two hero-title-animate">Wellness</span>
-        <span class="hero-line line-three hero-title-animate">Exceptional</span>
-        <span class="hero-line line-four hero-title-animate">Care</span>
-        <span class="hero-quality hero-title-animate">Quality</span>
-      </div>
-
-      <div class="hero-whitening hero-fade">Teeth Whitening System</div>
-
-      <div class="rating hero-fade">
-        <div class="stars">
-          <span>★</span><span>★</span><span>★</span><span>★</span>
+        <div class="hero-left-title" aria-label="Total Oral Wellness">
+          <span class="hero-title-line total-oral">Total Oral</span>
+          <span class="hero-title-line wellness">Wellness</span>
         </div>
-        <div class="rating-score">4.7 / 5</div>
-        <div class="reviews">2,500+ Patient Reviews</div>
-      </div>
 
-      <a href="#" class="hero-button hero-fade">Book a Consultation</a>
+        <div class="hero-right-title" aria-label="Exceptional Care">
+          <span class="hero-title-line exceptional">Exceptional</span>
+          <span class="hero-title-line care">Care</span>
+        </div>
+
+        <div class="whitening-label">Teeth Whitening System</div>
+
+        <div class="whitening-marker" aria-hidden="true">
+          <div class="marker-oval"></div>
+          <svg class="marker-line" viewBox="0 0 44 128" aria-hidden="true">
+            <path d="M 0 128 L 44 0"></path>
+          </svg>
+          <span class="marker-bottom-dot"></span>
+          <span class="marker-top-dot"></span>
+        </div>
+
+        <div class="rating" aria-label="4.7 out of 5 from 2500 plus patient reviews">
+          <div class="stars" aria-hidden="true">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.1 12.7 6.6 18.8 7.5 14.4 11.8 15.4 17.9 10 15 4.6 17.9 5.6 11.8 1.2 7.5 7.3 6.6Z"/></svg>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.1 12.7 6.6 18.8 7.5 14.4 11.8 15.4 17.9 10 15 4.6 17.9 5.6 11.8 1.2 7.5 7.3 6.6Z"/></svg>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.1 12.7 6.6 18.8 7.5 14.4 11.8 15.4 17.9 10 15 4.6 17.9 5.6 11.8 1.2 7.5 7.3 6.6Z"/></svg>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.1 12.7 6.6 18.8 7.5 14.4 11.8 15.4 17.9 10 15 4.6 17.9 5.6 11.8 1.2 7.5 7.3 6.6Z"/></svg>
+          </div>
+          <span class="rating-score">4.7 / 5</span>
+          <span class="reviews">2,500+ Patient Reviews</span>
+        </div>
+
+        <a class="pill-button hero-cta" href="#contact">Book a Consultation</a>
+      </div>
     </section>
 
-    <section class="specialties">
-      <div class="specialties-intro">
-        <div class="intro-line"></div>
-        <div class="eyebrow reveal-text">OUR SPECIALTIES</div>
+    <section class="specialties" aria-labelledby="specialties-title">
+      <div class="specialties-divider" aria-hidden="true"></div>
 
-        <h2 class="reveal-text">
+      <div class="specialties-intro">
+        <div class="intro-rule" aria-hidden="true"></div>
+        <div class="eyebrow" id="specialties-title">OUR SPECIALTIES</div>
+
+        <h2 class="intro-heading reveal-text">
           Discover the expertise,<br>
-          precision, and personalized<br>
+          precision, and personalized <br>
           care behind every Aurelle smile.
         </h2>
 
-        <a href="#" class="consultation-button reveal-text">Book a Consultation</a>
+        <a class="pill-button intro-cta reveal-text" href="#contact">Book a Consultation</a>
       </div>
 
-      <div class="specialty-list">
-        <article class="specialty">
-          <div class="specialty-info">
-            <div class="specialty-number reveal-text">01</div>
-            <h3 class="reveal-text">Dental Implants</h3>
-            <p class="reveal-text">Natural-looking, long-term<br>tooth replacement.</p>
-          </div>
-          <div class="specialty-image image-reveal"></div>
-        </article>
-
-        <article class="specialty">
-          <div class="specialty-info">
-            <div class="specialty-number reveal-text">02</div>
-            <h3 class="reveal-text">Teeth Whitening</h3>
-            <p class="reveal-text">Professional whitening<br>for a brighter, refined smile.</p>
-          </div>
-          <div class="specialty-image image-reveal"></div>
-        </article>
-
-        <article class="specialty">
-          <div class="specialty-info">
-            <div class="specialty-number reveal-text">03</div>
-            <h3 class="reveal-text">Preventive Care</h3>
-            <p class="reveal-text">Cleanings, exams,<br>and ongoing oral health.</p>
-          </div>
-          <div class="specialty-image image-reveal"></div>
-        </article>
-
-        <article class="specialty">
-          <div class="specialty-info">
-            <div class="specialty-number reveal-text">04</div>
-            <h3 class="reveal-text">Restorative Dentistry</h3>
-            <p class="reveal-text">Modern solutions to restore<br>damaged or missing teeth.</p>
-          </div>
-          <div class="specialty-image image-reveal"></div>
-        </article>
+      <div class="specialty-card card-1" id="implants">
+        <!-- SPECIALTY IMAGE 1: replace src with your own file, for example ../assets/dental-implants.webp -->
+        <div class="specialty-image image-reveal">
+          <img src="https://framerusercontent.com/images/5bkdK86nMCSmcJottPnr6akE.png" alt="Dental implants treatment">
+        </div>
+        <div class="card-info">
+          <h3 class="card-title reveal-text">Dental Implants</h3>
+          <div class="card-rule" aria-hidden="true"></div>
+          <div class="card-number reveal-text">01</div>
+          <div class="card-divider" aria-hidden="true"></div>
+          <p class="card-description reveal-text">Natural-looking, long-term<br> tooth replacement.<br></p>
+        </div>
       </div>
 
-      <div class="bottom-line"></div>
+      <div class="specialty-card card-2" id="offers">
+        <!-- SPECIALTY IMAGE 2: replace src with your own file, for example ../assets/teeth-whitening.webp -->
+        <div class="specialty-image image-reveal">
+          <img src="https://framerusercontent.com/images/C4QalScICEiRAWM9f1XAZZVvhTA.png" alt="Professional teeth whitening treatment">
+        </div>
+        <div class="card-info">
+          <h3 class="card-title reveal-text">Teeth Whitening</h3>
+          <div class="card-rule" aria-hidden="true"></div>
+          <div class="card-number reveal-text">02</div>
+          <div class="card-divider" aria-hidden="true"></div>
+          <p class="card-description reveal-text">Professional whitening <br>for a brighter, refined smile.</p>
+        </div>
+      </div>
+
+      <div class="specialty-card card-3" id="preventive-care">
+        <!-- SPECIALTY IMAGE 3: replace src with your own file, for example ../assets/preventive-care.webp -->
+        <div class="specialty-image image-reveal">
+          <img src="https://framerusercontent.com/images/26A9EhsH7sWXll0HOHKwd4p52w.png" alt="Preventive dental care appointment">
+        </div>
+        <div class="card-info">
+          <h3 class="card-title reveal-text">Preventive Care</h3>
+          <div class="card-rule" aria-hidden="true"></div>
+          <div class="card-number reveal-text">03</div>
+          <div class="card-divider" aria-hidden="true"></div>
+          <p class="card-description reveal-text">Cleanings, exams, <br>and ongoing oral health.</p>
+        </div>
+      </div>
+
+      <div class="specialty-card card-4">
+        <!-- SPECIALTY IMAGE 4: replace src with your own file, for example ../assets/restorative-dentistry.webp -->
+        <div class="specialty-image image-reveal">
+          <img src="https://framerusercontent.com/images/2eEToRNY8uvBru5B1sXVNOCIj4.png" alt="Restorative dentistry treatment">
+        </div>
+        <div class="card-info">
+          <h3 class="card-title reveal-text">Restorative Dentistry</h3>
+          <div class="card-rule" aria-hidden="true"></div>
+          <div class="card-number reveal-text">04</div>
+          <div class="card-divider" aria-hidden="true"></div>
+          <p class="card-description reveal-text">Modern solutions to restore <br>damaged or missing teeth.</p>
+        </div>
+      </div>
+
+      <div class="bottom-rule" aria-hidden="true"></div>
     </section>
   </main>
 
